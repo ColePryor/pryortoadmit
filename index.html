@@ -244,18 +244,20 @@
     /* RESULTS */
     .results-merit { display: inline-flex; align-items: baseline; gap: 6px; font-size: 14px; font-weight: 600; letter-spacing: .03em; color: var(--navy); background: rgba(86,105,110,.16); padding: 9px 18px; border-radius: 999px; margin-bottom: 46px; }
     .results-merit .count { font-family: 'Cormorant Garamond', serif; font-size: 18px; }
-    .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .result-col.wide { grid-column: 1 / -1; }
     .result-col { position: relative; background: #fff; padding: 34px 30px; border-radius: var(--radius); border-top: 3px solid var(--slate-deep); box-shadow: 0 4px 16px rgba(24,41,63,.05); overflow: hidden; }
     .result-col:hover { box-shadow: 0 20px 48px rgba(24,41,63,.11); }
     .result-col h3 { font-size: 20px; margin-bottom: 16px; }
-    .result-col ul { list-style: none; }
-    .result-col li { padding: 9px 0; font-size: 14.5px; color: var(--ink); border-bottom: 1px dashed var(--line); opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s ease; }
-    .result-col li:last-child { border-bottom: 0; }
+    .result-col ul { list-style: none; columns: 2; column-gap: 36px; }
+    .result-col.wide ul { columns: 3; }
+    .result-col li { break-inside: avoid; padding: 9px 0; font-size: 14.5px; color: var(--ink); border-bottom: 1px dashed var(--line); opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s ease; }
     .result-col.in li { opacity: 1; transform: translateX(0); }
-    .result-col.in li:nth-child(1){transition-delay:.04s}.result-col.in li:nth-child(2){transition-delay:.08s}.result-col.in li:nth-child(3){transition-delay:.12s}.result-col.in li:nth-child(4){transition-delay:.16s}.result-col.in li:nth-child(5){transition-delay:.20s}.result-col.in li:nth-child(6){transition-delay:.24s}.result-col.in li:nth-child(7){transition-delay:.28s}.result-col.in li:nth-child(8){transition-delay:.32s}.result-col.in li:nth-child(9){transition-delay:.36s}.result-col.in li:nth-child(10){transition-delay:.40s}.result-col.in li:nth-child(11){transition-delay:.44s}.result-col.in li:nth-child(12){transition-delay:.48s}.result-col.in li:nth-child(13){transition-delay:.52s}.result-col.in li:nth-child(14){transition-delay:.56s}.result-col.in li:nth-child(15){transition-delay:.60s}.result-col.in li:nth-child(16){transition-delay:.64s}.result-col.in li:nth-child(17){transition-delay:.68s}
+    .result-col.in li:nth-child(1){transition-delay:.04s}.result-col.in li:nth-child(2){transition-delay:.08s}.result-col.in li:nth-child(3){transition-delay:.12s}.result-col.in li:nth-child(4){transition-delay:.16s}.result-col.in li:nth-child(5){transition-delay:.20s}.result-col.in li:nth-child(6){transition-delay:.24s}.result-col.in li:nth-child(7){transition-delay:.28s}.result-col.in li:nth-child(8){transition-delay:.32s}.result-col.in li:nth-child(9){transition-delay:.36s}.result-col.in li:nth-child(10){transition-delay:.40s}.result-col.in li:nth-child(11){transition-delay:.44s}.result-col.in li:nth-child(12){transition-delay:.48s}.result-col.in li:nth-child(13){transition-delay:.52s}.result-col.in li:nth-child(14){transition-delay:.56s}.result-col.in li:nth-child(15){transition-delay:.60s}.result-col.in li:nth-child(16){transition-delay:.64s}.result-col.in li:nth-child(17){transition-delay:.68s}.result-col.in li:nth-child(18){transition-delay:.72s}.result-col.in li:nth-child(19){transition-delay:.76s}.result-col.in li:nth-child(20){transition-delay:.80s}
     .results-note { margin-top: 52px; padding: 44px; border-radius: var(--radius); text-align: center; font-size: 17px; color: rgba(244,247,247,.94); background: radial-gradient(ellipse at top left, rgba(174,190,194,.3), transparent 55%), radial-gradient(ellipse at bottom right, var(--navy-soft), transparent 60%), var(--navy); box-shadow: 0 22px 56px rgba(24,41,63,.2); }
     .results-note strong { color: #fff; font-family: 'Cormorant Garamond', serif; font-size: 24px; }
-    @media (max-width: 880px) { .results-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 880px) { .results-grid { grid-template-columns: 1fr; } .result-col.wide ul { columns: 2; } }
+    @media (max-width: 560px) { .result-col ul, .result-col.wide ul { columns: 1; } .result-col li:last-child { border-bottom: 0; } }
 
     /* TESTIMONIALS: subtle slate band */
     .testimonials-wrap { background: linear-gradient(180deg, transparent 0%, var(--paper-tint) 9%, var(--paper-tint) 91%, transparent 100%); }
@@ -464,6 +466,7 @@
             <li>London School of Economics</li>
             <li>William &amp; Mary</li>
             <li>Bucknell University</li>
+            <li>Fordham University</li>
             <li>Drexel University</li>
           </ul>
         </div>
@@ -471,22 +474,22 @@
           <h3>Public</h3>
           <ul>
             <li>UT Austin</li>
+            <li>Indiana University</li>
             <li>Purdue University</li>
             <li>Rutgers University</li>
             <li>Penn State University</li>
+            <li>University of Pittsburgh</li>
             <li>The Ohio State University</li>
             <li>University of Illinois Urbana-Champaign</li>
+            <li>Clemson University</li>
             <li>CU Boulder</li>
             <li>Miami University, Ohio</li>
-            <li>UMass Amherst</li>
-            <li>College of Charleston</li>
-            <li>University of Florida</li>
             <li>University of South Florida</li>
             <li>University of Vermont</li>
             <li>TCNJ</li>
           </ul>
         </div>
-        <div class="result-col">
+        <div class="result-col wide">
           <h3>Honors Colleges &amp; Scholarships</h3>
           <ul>
             <li>Northeastern University, Honors</li>
@@ -502,9 +505,13 @@
             <li>George Washington University</li>
             <li>American University</li>
             <li>Gettysburg College</li>
+            <li>Indiana University, Kelley School of Business</li>
+            <li>University of Florida</li>
+            <li>University of Georgia</li>
+            <li>UMass Amherst</li>
             <li>University of Delaware</li>
             <li>Temple University</li>
-            <li>Indiana University, Kelley School of Business</li>
+            <li>College of Charleston</li>
           </ul>
         </div>
       </div>
